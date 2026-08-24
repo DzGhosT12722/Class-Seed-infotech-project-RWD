@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | MyApp</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="logo">Parth's App</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li>
+        <a href="#" id="nav-logout" class="nav-logout">Logout</a>
+      </li>
+    </ul>
+    <!-- Cart Icon -->
+    <a href="#cart-sidebar" class="cart-icon" id="cart-toggle" aria-label="Open cart">
+      🛒 <span class="cart-badge" id="cart-count">0</span>
+    </a>
+  </nav>
+
+  <!-- Shop Banner -->
+  <div class="shop-banner">
+    <h1>Welcome to the Store</h1>
+    <p>Fresh arrivals, unbeatable prices. Add to cart, checkout when ready.</p>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="electronics">Electronics</button>
+    <button class="filter-btn" data-category="clothing">Clothing</button>
+    <button class="filter-btn" data-category="accessories">Accessories</button>
+  </div>
+
+  <!-- Product Grid -->
+  <section class="product-grid" id="product-grid">
+
+    <!-- Electronics -->
+    <div class="product-card" data-category="electronics">
+      <div class="product-img">📱</div>
+      <div class="product-info">
+        <span class="product-category">Electronics</span>
+        <h3>Cellphone</h3>
+        <p>Noise-cancelling, 24h battery, premium sound, seamless gaming</p>
+        <div class="product-footer">
+          <span class="price">$49.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Wireless Earbuds" data-price="49.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="electronics">
+      <div class="product-img">💻</div>
+      <div class="product-info">
+        <span class="product-category">Electronics</span>
+        <h3>Laptop</h3>
+        <p>RGB backlit, tactile switches, full size.</p>
+        <div class="product-footer">
+          <span class="price">$1500.90</span>
+          <button class="btn btn-sm add-to-cart" data-name="Mechanical Keyboard" data-price="89.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="electronics">
+      <div class="product-img">⌚</div>
+      <div class="product-info">
+        <span class="product-category">Electronics</span>
+        <h3>Smart Watch</h3>
+        <p>Health tracking, GPS, 7-day battery life.</p>
+        <div class="product-footer">
+          <span class="price">$129.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Smart Watch" data-price="129.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clothing -->
+    <div class="product-card" data-category="clothing">
+      <div class="product-img">👕</div>
+      <div class="product-info">
+        <span class="product-category">Clothing</span>
+        <h3>Classic T-Shirt</h3>
+        <p>100% cotton, unisex, available in 6 colours.</p>
+        <div class="product-footer">
+          <span class="price">$19.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Classic T-Shirt" data-price="19.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="clothing">
+      <div class="product-img">🧥</div>
+      <div class="product-info">
+        <span class="product-category">Clothing</span>
+        <h3>Hooded Jacket</h3>
+        <p>Fleece-lined, water-resistant, multiple pockets.</p>
+        <div class="product-footer">
+          <span class="price">$64.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Hooded Jacket" data-price="64.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessories -->
+    <div class="product-card" data-category="accessories">
+      <div class="product-img">🎒</div>
+      <div class="product-info">
+        <span class="product-category">Accessories</span>
+        <h3>Backpack</h3>
+        <p>30L capacity, USB charging port, padded straps.</p>
+        <div class="product-footer">
+          <span class="price">$39.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Backpack" data-price="39.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="accessories">
+      <div class="product-img">🕶️</div>
+      <div class="product-info">
+        <span class="product-category">Accessories</span>
+        <h3>Sunglasses</h3>
+        <p>UV400 protection, polarised lenses, lightweight.</p>
+        <div class="product-footer">
+          <span class="price">$24.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Sunglasses" data-price="24.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="accessories">
+      <div class="product-img">💼</div>
+      <div class="product-info">
+        <span class="product-category">Accessories</span>
+        <h3>Leather Briefcase</h3>
+        <p>Slim RFID-blocking design, 8 slots.</p>
+        <div class="product-footer">
+          <span class="price">$29.99</span>
+          <button class="btn btn-sm add-to-cart" data-name="Leather Wallet" data-price="29.99">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== Cart Sidebar ===== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-summary" id="cart-summary">
+      <div class="cart-total">
+        Total: <strong id="cart-total">$0.00</strong>
+      </div>
+      <!-- Payment gateway button — ready to wire up -->
+      <button class="btn checkout-btn" id="checkout-btn" disabled>
+        Proceed to Checkout
+      </button>
+      <p class="payment-note">
+        Secure checkout powered by <strong>Stripe</strong>
+        <br><small>(Payment integration coming soon)</small>
+      </p>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Parth's App. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── Auth Guard ──────────────────────────────────────────────
+    const user = JSON.parse(sessionStorage.getItem('user') || 'null');
+    if (!user) {
+      window.location.href = 'login.html';
+    }
+
+    // ── Logout ──────────────────────────────────────────────────
+    document.getElementById('nav-logout').addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    // ── Category Filter ─────────────────────────────────────────
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.category;
+        productCards.forEach(card => {
+          card.style.display =
+            (cat === 'all' || card.dataset.category === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // ── Cart Logic ──────────────────────────────────────────────
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const badge   = document.getElementById('cart-count');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+        totalEl.textContent = '$0.00';
+        badge.textContent = '0';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      let total = 0;
+      let count = 0;
+      itemsEl.innerHTML = cart.map((item, i) => {
+        total += item.price * item.qty;
+        count += item.qty;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <span class="cart-item-name">${item.name}</span>
+              <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+            </div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+              <button class="remove-btn" onclick="removeItem(${i})">🗑</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      badge.textContent = count;
+      checkoutBtn.disabled = false;
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ name, price: parseFloat(price), qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      openCart();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    // ── Cart Sidebar Toggle ─────────────────────────────────────
+    function openCart() {
+      document.getElementById('cart-sidebar').classList.add('open');
+      document.getElementById('cart-overlay').classList.add('show');
+    }
+    function closeCart() {
+      document.getElementById('cart-sidebar').classList.remove('open');
+      document.getElementById('cart-overlay').classList.remove('show');
+    }
+
+    document.getElementById('cart-toggle').addEventListener('click', (e) => {
+      e.preventDefault();
+      openCart();
+    });
+    document.getElementById('cart-close').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+    // ── Add to Cart buttons ─────────────────────────────────────
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        addToCart(btn.dataset.name, btn.dataset.price);
+      });
+    });
+
+    // ── Checkout ────────────────────────────────────────────────
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      window.location.href = 'checkout.html';
+    });
+
+    // ── Initial render ──────────────────────────────────────────
+    renderCart();
+  </script>
+
+</body>
+</html>

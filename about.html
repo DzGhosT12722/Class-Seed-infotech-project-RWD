@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Parth's App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="logo">Parth's App</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="shop.html" id="nav-shop" style="display:none;">Shop</a></li>
+      <li><a href="login.html" id="nav-login">Login</a></li>
+      <li><a href="#" id="nav-logout" class="nav-logout" style="display:none;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    if (sessionStorage.getItem('user')) {
+      document.getElementById('nav-shop').style.display = '';
+      document.getElementById('nav-logout').style.display = '';
+      document.getElementById('nav-login').style.display = 'none';
+    }
+    document.getElementById('nav-logout')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('user');
+      sessionStorage.removeItem('token');
+      window.location.href = 'index.html';
+    });
+  </script>
+
+  <!-- About Content -->
+  <section class="about-section">
+    <h2>About Us</h2>
+    <p>
+     Parth's App is a passion project built to demonstrate a clean, responsive multi-page
+      website structure using only HTML, CSS & JS. No frameworks, no dependencies —
+      just solid fundamentals.
+    </p>
+    <p>
+      Our goal is to provide a well-structured starting point that developers can
+      take and extend. Whether you need to hook in a backend, add JavaScript
+      interactivity, or port this to a framework, the architecture stays out of
+      your way.
+    </p>
+    <p>
+      We believe good design starts with clarity — clear navigation, consistent
+      typography, and purposeful use of colour.
+    </p>
+
+    <!-- Team Section -->
+    <h2 style="margin-top: 3rem;">Meet the Team</h2>
+
+    <div class="team">
+      <div class="team-card">
+        <div class="avatar">P</div>
+        <h4>Parth</h4>
+        <span>Founder & Developer</span>
+      </div>
+      <div class="team-card">
+        <div class="avatar">P</div>
+        <h4>Parth</h4>
+        <span>UI Designer</span>
+      </div>
+      <div class="team-card">
+        <div class="avatar">P</div>
+        <h4>Parth</h4>
+        <span>Backend Engineer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Parth's App. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

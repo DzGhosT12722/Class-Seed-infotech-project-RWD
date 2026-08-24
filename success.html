@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Payment Successful | MyApp">
+            <link rel="stylesheet" href="checkout.css">
+        </head>
+<body>
+    <main class="checkout-page">
+        <div class="checkout-card" style="text-align:center"><h1>Payment Successful</h1>
+            <p>Your payment was submitted successfully through Stripe.</p>
+            <button class="pay-btn" onclick="window.location.href='shop.html'">Back to Shop</button>
+            <p class="secure-note">Your order will be finalized by the server after Stripe confirms the payment.</p>
+        </div>
+    </main>
+    <script>
+        localStorage.removeItem('cart');
+    </script>
+</body>
+</html>

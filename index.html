@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Parth's App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="logo">Parth's App</a>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="shop.html" id="nav-shop" style="display:none;">Shop</a></li>
+      <li><a href="login.html" id="nav-login">Login</a></li>
+      <li><a href="#" id="nav-logout" class="nav-logout" style="display:none;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    // Show/hide nav items based on auth state
+    if (sessionStorage.getItem('user')) {
+      document.getElementById('nav-shop').style.display = '';
+      document.getElementById('nav-logout').style.display = '';
+      document.getElementById('nav-login').style.display = 'none';
+    }
+    document.getElementById('nav-logout')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('user');
+      sessionStorage.removeItem('token');
+      window.location.reload();
+    });
+  </script>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Welcome to Parth's App</h1>
+    <p>A clean, fast, and modern starting point for your next project. Explore features, learn about us, or sign in to get started.</p>
+    <div>
+      <a href="login.html" class="btn">Get Started</a>
+      <a href="about.html" class="btn btn-outline">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="features">
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>Fast & Lightweight</h3>
+      <p>Built with clean HTML and CSS — no heavy frameworks, just pure speed.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Modern Design</h3>
+      <p>A polished UI with a consistent colour palette across every page.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Secure Login</h3>
+      <p>A ready-to-wire login form with validation-friendly structure.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Parth's App. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | Parth's App</title>
+    <link rel="stylesheet" href="forgot.css">
+</head>
+<body>
+    <div class="forgot-container">
+        <div class="forgot-box">
+            <h1>Forgot Password?</h1>
+            <p class="subtitle" id="subtitle">Enter your email and we'll send you a verification code.</p>
+
+            <div id="message" class="message"></div>
+
+            <!-- STEP 1 -->
+            <form id="emailForm">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your registered email" required autocomplete="email">
+                </div>
+                <button type="submit" id="sendCodeBtn">Send Verification Code</button>
+            </form>
+
+            <!-- STEP 2 -->
+            <form id="otpForm" class="hidden">
+                <div class="input-group">
+                    <label for="otp">Verification Code</label>
+                    <input type="text" id="otp" placeholder="Enter 6-digit code" maxlength="6"
+                           inputmode="numeric" autocomplete="one-time-code" required>
+                </div>
+                <p class="timer" id="timer"></p>
+                <button type="submit" id="verifyBtn">Verify Code</button>
+                <button type="button" class="secondary-btn" id="resendBtn">Resend Code</button>
+            </form>
+
+            <!-- STEP 3 -->
+            <form id="resetForm" class="hidden">
+                <div class="input-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password"
+                           minlength="8" required autocomplete="new-password">
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm new password"
+                           minlength="8" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" id="resetBtn">Reset Password</button>
+            </form>
+
+            <p class="login-text">
+                Remember your password?
+                <a href="login.html">Back to Login</a>
+            </p>
+        </div>
+    </div>
+
+<script>
+const API = 'http://localhost:3000/api';
+
+const emailForm = document.getElementById('emailForm');
+const otpForm = document.getElementById('otpForm');
+const resetForm = document.getElementById('resetForm');
+
+const emailInput = document.getElementById('email');
+const otpInput = document.getElementById('otp');
+const newPasswordInput = document.getElementById('newPassword');
+const confirmPasswordInput = document.getElementById('confirmPassword');
+
+const message = document.getElementById('message');
+const subtitle = document.getElementById('subtitle');
+const sendCodeBtn = document.getElementById('sendCodeBtn');
+const verifyBtn = document.getElementById('verifyBtn');
+const resendBtn = document.getElementById('resendBtn');
+const resetBtn = document.getElementById('resetBtn');
+const timer = document.getElementById('timer');
+
+let email = '';
+let countdownInterval;
+
+function showMessage(text, type = 'error') {
+    message.textContent = text;
+    message.className = 'message ' + type;
+}
+
+function clearMessage() {
+    message.textContent = '';
+    message.className = 'message';
+}
+
+function startTimer(seconds = 600) {
+    clearInterval(countdownInterval);
+    let remaining = seconds;
+
+    function update() {
+        const minutes = Math.floor(remaining / 60);
+        const secs = String(remaining % 60).padStart(2, '0');
+        timer.textContent = `Code expires in ${minutes}:${secs}`;
+
+        if (remaining <= 0) {
+            clearInterval(countdownInterval);
+            timer.textContent = 'Code expired. Please request a new code.';
+            resendBtn.disabled = false;
+        }
+        remaining--;
+    }
+
+    resendBtn.disabled = true;
+    update();
+    countdownInterval = setInterval(update, 1000);
+}
+
+async function sendCode() {
+    email = emailInput.value.trim().toLowerCase();
+
+    if (!email) {
+        showMessage('Please enter your email address.');
+        return;
+    }
+
+    sendCodeBtn.disabled = true;
+    sendCodeBtn.textContent = 'Sending...';
+    clearMessage();
+
+    try {
+        const response = await fetch(`${API}/forgot-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Could not send verification code.');
+        }
+
+        emailForm.classList.add('hidden');
+        otpForm.classList.remove('hidden');
+        subtitle.textContent = `We sent a verification code to ${email}.`;
+        showMessage('Verification code sent to your email.', 'success');
+        startTimer(600);
+
+    } catch (error) {
+        showMessage(error.message || 'Cannot connect to the server.');
+        sendCodeBtn.disabled = false;
+        sendCodeBtn.textContent = 'Send Verification Code';
+    }
+}
+
+emailForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendCode();
+});
+
+otpInput.addEventListener('input', () => {
+    otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 6);
+});
+
+otpForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const otp = otpInput.value.trim();
+
+    if (!/^\d{6}$/.test(otp)) {
+        showMessage('Please enter the 6-digit verification code.');
+        return;
+    }
+
+    verifyBtn.disabled = true;
+    verifyBtn.textContent = 'Verifying...';
+    clearMessage();
+
+    try {
+        const response = await fetch(`${API}/verify-reset-code`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, code: otp })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Invalid verification code.');
+        }
+
+        clearInterval(countdownInterval);
+        otpForm.classList.add('hidden');
+        resetForm.classList.remove('hidden');
+        subtitle.textContent = 'Enter your new password.';
+        showMessage('Code verified. You can now reset your password.', 'success');
+
+    } catch (error) {
+        showMessage(error.message || 'Verification failed.');
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = 'Verify Code';
+    }
+});
+
+resendBtn.addEventListener('click', async () => {
+    resendBtn.disabled = true;
+    clearMessage();
+
+    try {
+        const response = await fetch(`${API}/forgot-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.error || 'Could not resend code.');
+
+        showMessage('A new verification code has been sent.', 'success');
+        startTimer(600);
+
+    } catch (error) {
+        showMessage(error.message || 'Could not resend code.');
+        resendBtn.disabled = false;
+    }
+});
+
+resetForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const newPassword = newPasswordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+
+    if (newPassword.length < 8) {
+        showMessage('Password must be at least 8 characters.');
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        showMessage('Passwords do not match.');
+        return;
+    }
+
+    resetBtn.disabled = true;
+    resetBtn.textContent = 'Resetting...';
+    clearMessage();
+
+    try {
+        const response = await fetch(`${API}/reset-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email,
+                code: otpInput.value.trim(),
+                newPassword
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Could not reset password.');
+        }
+
+        showMessage('Password reset successfully. Redirecting to login...', 'success');
+
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 1500);
+
+    } catch (error) {
+        showMessage(error.message || 'Could not reset password.');
+        resetBtn.disabled = false;
+        resetBtn.textContent = 'Reset Password';
+    }
+});
+</script>
+</body>
+</html>

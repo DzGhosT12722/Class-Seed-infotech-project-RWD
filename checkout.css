@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #1d2433; }
+
+nav { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+
+.logo { color: #111827; text-decoration: none; font-weight: 700; font-size: 20px; }
+
+nav ul { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
+
+nav a { color: #374151; text-decoration: none; }
+
+
+.checkout-page { min-height: calc(100vh - 64px); display: flex; justify-content: center; padding: 45px 20px; }
+
+
+.checkout-card { width: min(680px, 100%); background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 10px 35px rgba(0,0,0,.08); }
+
+
+.checkout-head h1 { margin: 0 0 8px; font-size: 32px; }
+
+.checkout-head p { margin: 0 0 25px; color: #6b7280; }
+
+.checkout-items { display: flex; flex-direction: column; gap: 12px; }
+
+.item { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 10px; }
+
+.item-name { font-weight: 700; }
+
+.item-meta { color: #6b7280; font-size: 14px; margin-top: 5px; }
+
+.item-price { font-weight: 700; white-space: nowrap; }
+
+.summary { margin-top: 22px; padding-top: 20px; border-top: 2px solid #e5e7eb; display: flex; justify-content: space-between; font-size: 20px; }
+
+
+.summary strong { font-size: 24px; }
+
+.pay-btn, .back-btn { width: 100%; border: 0; border-radius: 9px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 18px; }
+
+
+.pay-btn { background: #635bff; color: #fff; }
+
+.pay-btn:hover { background: #5148e8; }
+
+.pay-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.back-btn { background: #eef2ff; color: #3730a3; }
+
+.secure-note { text-align: center; color: #6b7280; font-size: 13px; margin: 18px 0 0; }
+
+.message { display: none; margin-bottom: 18px; padding: 12px 14px; border-radius: 8px; background: #fee2e2; color: #b91c1c; }
+
+
+.message.show { display: block; }
+
+.empty { text-align: center; padding: 35px 10px; color: #6b7280; }

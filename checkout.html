@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | MyApp</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">Parth's App</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="shop.html">Shop</a></li>
+    </ul>
+  </nav>
+
+  <main class="checkout-page">
+    <div class="checkout-card">
+      <div class="checkout-head">
+        <h1>Your Order</h1>
+        <p>Review your items before continuing to secure payment.</p>
+      </div>
+
+      <div id="message" class="message" role="alert"></div>
+      <div id="checkout-items" class="checkout-items"></div>
+
+      <div class="summary">
+        <span>Total</span>
+        <strong id="checkout-total">$0.00</strong>
+      </div>
+
+      <button id="pay-btn" class="pay-btn">Continue to Payment</button>
+      <button id="back-btn" class="back-btn">← Back to Shop</button>
+
+      <p class="secure-note">You will be redirected to Stripe's secure checkout page.</p>
+    </div>
+  </main>
+
+  <script src="checkout1.js"></script>
+</body>
+</html>
